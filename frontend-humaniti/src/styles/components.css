@@ -1,0 +1,13 @@
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; min-width: 0; }
+.button { width: 100%; min-height: 48px; border: 1px solid transparent; border-radius: 9px; background: var(--blue); color: white; font-weight: 700; cursor: pointer; padding: 12px; }
+.button:hover { background: var(--blue-dark); }
+.button:disabled { opacity: .5; cursor: not-allowed; }
+.button--secondary { background: white; color: var(--blue); border-color: var(--blue); }
+.button--secondary:hover { background: #edf3f8; }
+.note { margin-top: 18px; background: var(--background); border-radius: 8px; padding: 12px; font-size: 12px; }
+.error { color: var(--red); }
+.loading { display: flex; align-items: center; gap: 12px; padding-top: 16px; font-size: 14px; color: var(--blue); }
+.spinner { width: 24px; height: 24px; flex-shrink: 0; border: 3px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+@media (min-width: 640px) { .panel { padding: 26px; } }
