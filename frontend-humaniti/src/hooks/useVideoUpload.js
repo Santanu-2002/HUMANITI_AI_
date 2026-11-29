@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+
 import { validateFile } from '../utils/fileValidation.js';
 
 export default function useVideoUpload() {
@@ -8,18 +9,32 @@ export default function useVideoUpload() {
     const [consent, setConsent] = useState(false);
 
     useEffect(() => {
-        if (!file) { setPreview(''); return; }
-        const url = URL.createObjectURL(file);
-        setPreview(url);
-        return () => URL.revokeObjectURL(url);
+        if (!file) {
+            setPreview('');
+            return;
+        }
+
+        const previewUrl = URL.createObjectURL(file);
+        setPreview(previewUrl);
+
+        return () => URL.revokeObjectURL(previewUrl);
     }, [file]);
 
-    function selectFile(next) {
-        const message = next ? validateFile(next) : '';
-        setError(message);
-        setFile(message ? null : next);
+    function selectFile(selectedFile) {
+        const validationMessage = selectedFile ? validateFile(selectedFile) : '';
+
+        setError(validationMessage);
+        setFile(validationMessage ? null : selectedFile);
         setConsent(false);
     }
 
-    return { file, error, preview, consent, setConsent, selectFile, setError };
+    return {
+        file,
+        error,
+        preview,
+        consent,
+        setConsent,
+        selectFile,
+        setError,
+    };
 }

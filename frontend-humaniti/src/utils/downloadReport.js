@@ -1,10 +1,14 @@
 export function downloadReport(report) {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'humaniti-assessment.json';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const reportJson = JSON.stringify(report, null, 2);
+    const reportBlob = new Blob([reportJson], { type: 'application/json' });
+    const reportUrl = URL.createObjectURL(reportBlob);
+    const downloadLink = document.createElement('a');
+
+    downloadLink.href = reportUrl;
+    downloadLink.download = 'humaniti-assessment.json';
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+
+    setTimeout(() => URL.revokeObjectURL(reportUrl), 1000);
 }

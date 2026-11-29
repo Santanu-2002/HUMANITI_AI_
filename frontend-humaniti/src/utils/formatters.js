@@ -1,13 +1,24 @@
 export function formatSize(bytes) {
-    return `${(bytes / 1024 ** 2).toFixed(1)} MB`;
+    const megabytes = bytes / 1024 ** 2;
+
+    return `${megabytes.toFixed(1)} MB`;
 }
 
 export function formatDuration(seconds) {
-    if (!Number.isFinite(seconds)) return 'Unavailable';
+    if (!Number.isFinite(seconds)) {
+        return 'Unavailable';
+    }
+
     const minutes = Math.floor(seconds / 60);
-    return `${minutes}m ${Math.floor(seconds % 60)}s`;
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    return `${minutes}m ${remainingSeconds}s`;
 }
 
 export function formatPercent(value, digits = 0) {
-    return Number.isFinite(value) ? `${(value * 100).toFixed(digits)}%` : 'Unavailable';
+    if (!Number.isFinite(value)) {
+        return 'Unavailable';
+    }
+
+    return `${(value * 100).toFixed(digits)}%`;
 }

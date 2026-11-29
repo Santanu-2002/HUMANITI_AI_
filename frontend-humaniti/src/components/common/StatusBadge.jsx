@@ -1,5 +1,10 @@
 import React from 'react';
 
 export default function StatusBadge({ label }) {
-    return <span className={`status ${['Poor', 'Insufficient evidence'].includes(label) ? 'status--review' : ''}`}>{label}</span>;
+    const needsReview = ['Poor', 'Insufficient evidence'].includes(label);
+    const className = needsReview ? 'status status--review' : 'status';
+
+    return (
+        <span className={className}>{label}</span>
+    );
 }
