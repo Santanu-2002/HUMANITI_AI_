@@ -115,8 +115,10 @@ def analyze(file: UploadFile=File(...)):
             detail="Processing failed. Check FFmpeg, model availability and system resources."
         )
     finally:
-        file.file.close()
-    lock.release()
+        try:
+            file.file.close()
+        finally:
+            lock.release()
 
 @app.get('/api/health')
 def health(): return {'status':'ready','ffmpeg':bool(shutil.which('ffmpeg'))}
